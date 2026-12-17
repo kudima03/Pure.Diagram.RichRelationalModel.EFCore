@@ -6,6 +6,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.3.0.0] — 2026-12-17
+
+### Changed
+
+- **Breaking:** Updated `Pure.Diagram.RichRelationalModel.EFCore.Models.Configurations` to
+  `0.1.0-preview.3.0.0`. Diagram series now carry a `Color` (a hex `#RRGGBB` string), and the
+  series table gets a new required `Color` column (max length 7). Databases created with an
+  earlier version need this column added.
+
 ## [0.1.0-preview.2.3.0] — 2026-11-11
 
 ### Added
