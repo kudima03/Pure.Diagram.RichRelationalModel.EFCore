@@ -23,9 +23,11 @@ Entity Framework Core `DbContext` for the **Pure.Diagram** RichRelationalModel â
 |----------|-------------|-------------|
 | `Diagrams` | `DiagramEFCoreModel` | Root diagram aggregates |
 | `Types` | `DiagramTypeEFCoreModel` | Diagram type lookup entries |
-| `Series` | `DiagramSeriesEFCoreModel` | Data series belonging to diagrams |
+| `Series` | `DiagramSeriesEFCoreModel` | Data series belonging to diagrams (`Id`, `DiagramId`, `Label`, `Source`, `Color`) |
 
 `OnModelCreating` applies `DiagramConfiguration`, `DiagramTypeConfiguration`, and `DiagramSeriesConfiguration` from the companion configurations package.
+
+Each series row stores its `Color` as a required `#RRGGBB` hex string (max length 7); no format validation is applied.
 
 ## Dependencies
 

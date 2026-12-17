@@ -101,4 +101,16 @@ public sealed class DiagramDbContextTests(DiagramDbContextFixture fixture)
             fk => fk.PrincipalEntityType.ClrType == typeof(DiagramEFCoreModel)
         );
     }
+
+    [Fact]
+    public void SeriesEntityHasRequiredColorPropertyWithMaxLengthSeven()
+    {
+        IEntityType? entityType = fixture.Context.Model.FindEntityType(
+            typeof(DiagramSeriesEFCoreModel)
+        );
+        IProperty? color = entityType!.FindProperty(
+            nameof(DiagramSeriesEFCoreModel.Color)
+        );
+        Assert.Equal((false, 7), (color!.IsNullable, color.GetMaxLength()));
+    }
 }
