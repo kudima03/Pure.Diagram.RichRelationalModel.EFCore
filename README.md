@@ -27,6 +27,8 @@ Entity Framework Core `DbContext` for the **Pure.Diagram** RichRelationalModel â
 
 `OnModelCreating` applies `DiagramConfiguration`, `DiagramTypeConfiguration`, and `DiagramSeriesConfiguration` from the companion configurations package.
 
+The diagram â†’ diagram type foreign key uses `ON DELETE RESTRICT`: a diagram type that diagrams still use cannot be deleted, so delete those diagrams first. Deleting a diagram cascades to its series.
+
 Each series row stores its `Color` as a required `#RRGGBB` hex string (max length 7); no format validation is applied.
 
 ## Dependencies

@@ -6,6 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** updated `Pure.Diagram.RichRelationalModel.EFCore.Models.Configurations` to
+  `0.1.0-preview.4.0.0`. The diagram → diagram type foreign key (`TypeId`) now uses
+  `ON DELETE RESTRICT` instead of cascading: a diagram type that diagrams still use can no
+  longer be deleted (previously deleting it silently deleted those diagrams and their
+  series). Delete those diagrams first. Your next migration drops and re-adds this foreign
+  key with `ON DELETE RESTRICT`; data is kept. The series → diagram foreign key still
+  cascades.
+- **Breaking:** the entity models now come from
+  `Pure.Diagram.RichRelationalModel.EFCore.Models` `0.1.0-preview.4.0.0`, whose models throw
+  `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`. The package now
+  brings Pure.Primitives 4.1.0.
+
 ## [0.1.0-preview.3.0.0] — 2026-12-17
 
 ### Changed
