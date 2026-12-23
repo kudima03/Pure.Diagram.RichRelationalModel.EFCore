@@ -84,9 +84,8 @@ public sealed class DiagramDbContextTests(DiagramDbContextFixture fixture)
         IEntityType? entityType = fixture.Context.Model.FindEntityType(
             typeof(DiagramEFCoreModel)
         );
-        Assert.Contains(
-            entityType!.GetForeignKeys(),
-            fk => fk.PrincipalEntityType.ClrType == typeof(DiagramTypeEFCoreModel)
+        Assert.Contains(entityType!.GetForeignKeys(), fk =>
+            fk.PrincipalEntityType.ClrType == typeof(DiagramTypeEFCoreModel)
         );
     }
 
@@ -96,9 +95,8 @@ public sealed class DiagramDbContextTests(DiagramDbContextFixture fixture)
         IEntityType? entityType = fixture.Context.Model.FindEntityType(
             typeof(DiagramSeriesEFCoreModel)
         );
-        Assert.Contains(
-            entityType!.GetForeignKeys(),
-            fk => fk.PrincipalEntityType.ClrType == typeof(DiagramEFCoreModel)
+        Assert.Contains(entityType!.GetForeignKeys(), fk =>
+            fk.PrincipalEntityType.ClrType == typeof(DiagramEFCoreModel)
         );
     }
 
